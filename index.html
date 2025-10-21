@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lash by Arlene - Bloomingdale, IL</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script type="module">
+      // Changed 'DollarSign' to 'CreditCard' to resolve a module export error in the unpkg version.
+      import { createIcons, Phone, MapPin, CreditCard, Zap, Sparkles } from 'https://unpkg.com/lucide@latest';
+      createIcons({ icons: { Phone, MapPin, CreditCard, Zap, Sparkles } });
+    </script>
+    <!-- Load Font Awesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom esthetic background: very light peachy pink */
+        .esthetic-bg {
+            background-color: #FFF5F7; /* Very light peachy pink */
+            /* Using a subtle, light pink background pattern for the "esthetic flower design" feel */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FCE7F6' fill-opacity='0.5'%3E%3Cpath d='M36 34L30 38.5V36h-2v2.5L22 34h-1v-2h2v-4h4v4h2v2h-1zm0 0l-6 4.5V36h-2v2.5L22 34h-1v-2h2v-4h4v4h2v2h-1zm0 0L30 38.5V36h-2v2.5L22 34h-1v-2h2v-4h4v4h2v2h-1z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            font-family: 'Inter', sans-serif;
+            color: #3f001e; /* Deep maroon/brown for readability */
+        }
+        /* UPDATED: Hero Background with higher opacity light pink overlay for dimming/contrast */
+        .hero-image-header {
+            /* Increased opacity from 0.6 to 0.75 and 0.4 to 0.6 */
+            background-image: linear-gradient(to bottom, rgba(255, 240, 245, 0.75), rgba(255, 240, 245, 0.6)), url('p0.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Optional: adds a nice parallax effect */
+        }
+        /* NEW: Background for the Lash Consultant Section */
+        .consultant-bg {
+            /* High-opacity light pink overlay for a soft, dim background */
+            background-image: linear-gradient(to top, rgba(255, 240, 245, 0.9), rgba(255, 240, 245, 0.95)), url('p.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Keep it fixed for continuity */
+        }
+        /* Style for video containers to ensure they fit well and maintain 9:16 ratio */
+        .video-container {
+            position: relative;
+            padding-bottom: 177.77%; /* 9:16 aspect ratio (16 / 9 * 100) */
+            height: 0;
+            overflow: hidden;
+            border-radius: 0.75rem; /* rounded-xl */
+        }
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* Style for the dark footer */
+        .dark-footer {
+            background-color: #1a1a1a; /* Darker than black for a softer feel */
+            color: #f7e6f6; /* Light pinkish-white text */
+        }
+    </style>
+</head>
+<body class="esthetic-bg min-h-screen">
+
+    <!-- Navigation/Header (Responsive: Nav links hide, Phone button appears on small screens) -->
+    <nav class="sticky top-0 z-10 bg-white/80 backdrop-blur-md shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold text-pink-600 tracking-wider">Lash by Arlene</a>
+            <div class="hidden sm:block">
+                <a href="#services" class="ml-6 text-pink-700 hover:text-pink-900 transition font-medium">Services</a>
+                <a href="#consultant" class="ml-6 text-pink-700 hover:text-pink-900 transition font-medium">Consultant</a>
+                <a href="#gallery" class="ml-6 text-pink-700 hover:text-pink-900 transition font-medium">Gallery</a>
+                <a href="#contact-footer" class="ml-6 text-pink-700 hover:text-pink-900 transition font-medium">Contact</a>
+            </div>
+            <a href="tel:7086553583" class="sm:hidden p-2 rounded-full bg-pink-500 text-white hover:bg-pink-600 transition shadow-md">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Responsive text scaling) -->
+    <header class="text-center py-20 px-4 md:py-32 hero-image-header">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-pink-700 mb-4">
+                Wake Up Flawless
+            </h1>
+            <p class="text-xl md:text-2xl text-pink-900 mb-8 font-light">
+                Elevate your natural beauty with expert lash artistry in Bloomingdale, IL.
+            </p>
+            <a href="tel:7086553583" class="inline-flex items-center px-8 py-4 border border-transparent text-lg font-semibold rounded-full shadow-lg text-white bg-pink-500 hover:bg-pink-600 transition duration-300 transform hover:scale-105">
+                <i data-lucide="phone" class="w-5 h-5 mr-3"></i>
+                Call to Book Your Appointment
+            </a>
+            <p class="text-sm text-pink-700 mt-3 font-medium">708 655 3583</p>
+        </div>
+    </header>
+
+    <!-- Services & Pricing Section (Responsive grid: 1 column on mobile, 3 on desktop) -->
+    <section id="services" class="py-16 px-4 max-w-7xl mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-12 text-pink-800">Our Signature Services</h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Classic Lashes Card -->
+            <div class="bg-white p-8 rounded-3xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-pink-500 transform hover:-translate-y-1">
+                <h3 class="text-2xl font-semibold mb-2 text-pink-700">1. Classic Set</h3>
+                <p class="text-3xl font-extrabold text-pink-900 mb-4">$75</p>
+                <p class="text-pink-800 mb-4" id="classic-desc">One extension applied to one natural lash. Perfect for a natural, mascara-like enhancement.</p>
+                <a href="tel:7086553583" class="text-pink-500 font-semibold flex items-center hover:underline">Book Now <span class="ml-2">&rarr;</span></a>
+            </div>
+
+            <!-- Volume Lashes Card -->
+            <div class="bg-white p-8 rounded-3xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-pink-500 transform hover:-translate-y-1">
+                <h3 class="text-2xl font-semibold mb-2 text-pink-700">2. Volume Set</h3>
+                <p class="text-3xl font-extrabold text-pink-900 mb-4">$95</p>
+                <p class="text-pink-800 mb-4" id="volume-desc">Multiple lightweight extensions fanned and applied to one natural lash. Creates a fuller, more dramatic look.</p>
+                <a href="tel:7086553583" class="text-pink-500 font-semibold flex items-center hover:underline">Book Now <span class="ml-2">&rarr;</span></a>
+            </div>
+
+            <!-- Mega Volume Lashes Card -->
+            <div class="bg-white p-8 rounded-3xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-pink-500 transform hover:-translate-y-1">
+                <h3 class="text-2xl font-semibold mb-2 text-pink-700">3. Mega Volume Set</h3>
+                <p class="text-3xl font-extrabold text-pink-900 mb-4">$120</p>
+                <p class="text-pink-800 mb-4" id="mega-desc">Our most dramatic look, using extremely fine fans for maximum density and darkness.</p>
+                <a href="tel:7086553583" class="text-pink-500 font-semibold flex items-center hover:underline">Book Now <span class="ml-2">&rarr;</span></a>
+            </div>
+        </div>
+        <p class="text-center text-sm mt-8 text-pink-600">*All appointments must be taken by calling <a href="tel:7086553583" class="font-bold underline">708 655 3583</a>.</p>
+    </section>
+
+    <!-- LLM Feature: Lash Style Consultant -->
+    <section id="consultant" class="bg-pink-100 py-16 px-4">
+        <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-2xl border-2 border-pink-300">
+            <h2 class="text-4xl font-bold text-center mb-6 text-pink-800 flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-8 h-8 text-pink-500 mr-3"></i>
+                The Lash Consultant ✨
+            </h2>
+            <p class="text-center text-pink-700 mb-8">Not sure which style is right for you? Get a personalized recommendation from our AI Stylist.</p>
+
+            <div class="space-y-6">
+                <!-- Input Fields -->
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div>
+                        <label for="fullness" class="block text-sm font-medium text-pink-700 mb-1">Desired Fullness</label>
+                        <select id="fullness" class="w-full p-3 border border-pink-300 rounded-lg focus:ring-pink-500 focus:border-pink-500">
+                            <option>Moderate & Noticeable</option>
+                            <option selected>Full & Glamorous</option>
+                            <option>Extreme Density</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="length" class="block text-sm font-medium text-pink-700 mb-1">Length Preference</label>
+                        <select id="length" class="w-full p-3 border border-pink-300 rounded-lg focus:ring-pink-500 focus:border-pink-500">
+                            <option selected>Short/Medium</option>
+                            <option>Medium/Long</option>
+                            <option>Very Long & Dramatic</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="occasion" class="block text-sm font-medium text-pink-700 mb-1">Main Occasion</label>
+                        <input type="text" id="occasion" value="Daily wear and special events" class="w-full p-3 border border-pink-300 rounded-lg focus:ring-pink-500 focus:border-pink-500" placeholder="e.g., Wedding, daily, vacation">
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button onclick="consultLashes()" id="consultBtn" class="w-full inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-semibold rounded-full shadow-lg text-white bg-pink-500 hover:bg-pink-600 transition duration-300 transform hover:scale-[1.01]">
+                    Get My Lash Recommendation
+                </button>
+
+                <!-- Loading Indicator -->
+                <div id="loadingIndicator" class="hidden text-center text-pink-600 font-medium">
+                    <svg class="animate-spin h-5 w-5 mr-3 inline-block text-pink-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Analyzing your style...
+                </div>
+
+                <!-- Result Area -->
+                <div id="recommendationResult" class="mt-6 p-6 bg-pink-50 border border-pink-300 rounded-xl hidden">
+                    <p class="text-pink-900 font-semibold text-lg mb-2">Our Stylist Suggests:</p>
+                    <div id="resultText" class="text-pink-800 leading-relaxed"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Video Gallery Section -->
+    <section id="gallery" class="py-16 px-4">
+        <h2 class="text-4xl font-bold text-center mb-12 text-pink-800">Our Work in Motion</h2>
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <!-- Video 1: Volume -->
+            <div class="text-center">
+                <h3 class="text-2xl font-semibold text-pink-700 mb-4">Lash Volume Example</h3>
+                <div class="video-container shadow-2xl">
+                    <video controls muted autoplay loop preload="auto" poster="https://placehold.co/400x700/DBCBBD/3f001e?text=Loading+Volume+Video">
+                        <source src="volume.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+
+            <!-- Video 2: Semi Volume/Hybrid -->
+            <div class="text-center">
+                <h3 class="text-2xl font-semibold text-pink-700 mb-4">Lash Semi-Volume Example</h3>
+                <div class="video-container shadow-2xl">
+                    <video controls muted autoplay loop preload="auto" poster="https://placehold.co/400x700/DBCBBD/3f001e?text=Loading+Semi+Volume+Video">
+                        <source src="semi volume.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Combined Contact and Footer Section (Matching the screenshot design) -->
+    <section id="contact-footer" class="mt-12">
+        
+        <!-- Sentence to find us -->
+        <div class="max-w-7xl mx-auto px-4 py-8 text-center bg-pink-50 rounded-t-3xl border-t border-pink-100 shadow-lg">
+            <p class="text-2xl font-semibold text-pink-700">Ready for your transformation? Find our studio below!</p>
+        </div>
+
+        <!-- 1. Map Section -->
+        <div class="w-full h-[400px] md:h-[500px] overflow-hidden">
+            <iframe
+                width="100%"
+                height="100%"
+                frameborder="0" style="border:0"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+                src="https://maps.google.com/maps?q=201%20E%20Army%20Trail%20Road%20Suite%20100D%20Bloomingdale%2C%20IL%2060108&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            ></iframe>
+        </div>
+
+        <!-- 2. Dark Footer Section (The requested design) -->
+        <footer class="dark-footer py-10 px-4">
+            <div class="max-w-7xl mx-auto text-center">
+                
+                <!-- Business Name -->
+                <p class="text-2xl font-bold mb-4 text-white">
+                    Lash by Arlene
+                </p>
+
+                <!-- Location and Phone -->
+                <p class="text-lg mb-2 text-pink-300">
+                    201 E Army Trail Road Suite 100D, Bloomingdale, IL 60108
+                </p>
+                <a href="tel:7086553583" class="text-2xl font-extrabold text-white hover:text-pink-500 transition">
+                    (708) 655-3583
+                </a>
+
+                <!-- Copyright -->
+                <p class="text-sm opacity-60 mt-8">&copy; 2025. All rights reserved.</p>
+            </div>
+        </footer>
+    </section>
+
+    <!-- JavaScript for Gemini API integration -->
+    <script>
+        const API_KEY = ""; // Placeholder for the API key
+
+        /**
+         * Simple exponential backoff fetch wrapper.
+         */
+        async function exponentialBackoffFetch(url, options, maxRetries = 5) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status !== 429 && response.ok) {
+                        return response;
+                    }
+                    if (response.status === 429 && i < maxRetries - 1) {
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue;
+                    }
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        }
+
+        /**
+         * Calls the Gemini API to get a personalized lash style recommendation.
+         */
+        async function consultLashes() {
+            const resultDiv = document.getElementById('recommendationResult');
+            const resultText = document.getElementById('resultText');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const consultBtn = document.getElementById('consultBtn');
+
+            // 1. Get user inputs
+            const desiredFullness = document.getElementById('fullness').value;
+            const desiredLength = document.getElementById('length').value;
+            const occasion = document.getElementById('occasion').value;
+
+            // 2. Prepare UI for loading state
+            resultDiv.classList.add('hidden');
+            loadingIndicator.classList.remove('hidden');
+            consultBtn.disabled = true;
+
+            try {
+                const userQuery = `I am looking for a lash style. My desired fullness is '${desiredFullness}', my desired length is '${desiredLength}', and the occasion is '${occasion}'. Based on your knowledge of lash artistry and the services we offer, please recommend the BEST fit among these three options: Classic ($75), Volume ($95), or Mega Volume ($120).
+
+                Classic Description: Natural, one extension per natural lash, $75.
+                Volume Description: Fuller, multiple lightweight extensions fanned per natural lash, $95.
+                Mega Volume Description: Most dramatic look, using extremely fine fans for maximum density and darkness, $120.
+
+                Please provide your output in a single, friendly, and professional paragraph. Start by clearly stating the recommended service and price.`;
+
+                const systemPrompt = "You are a world-class, professional lash stylist for 'Lash by Arlene'. Your goal is to guide the client to the perfect service based on their needs. Be enthusiastic and focus the recommendation *only* on the client's stated preferences and the three available services (Classic, Volume, Mega Volume). Do not suggest any other service.";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${API_KEY}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+
+                const response = await exponentialBackoffFetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't generate a recommendation right now. Please try again or call Arlene for advice!";
+
+                // 3. Display result
+                resultText.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>'); // Basic formatting fix
+                resultDiv.classList.remove('hidden');
+
+            } catch (error) {
+                console.error("Gemini API call failed:", error);
+                resultText.textContent = "An error occurred while consulting. Please try again later.";
+                resultDiv.classList.remove('hidden');
+            } finally {
+                // 4. Reset UI
+                loadingIndicator.classList.add('hidden');
+                consultBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
+
+
